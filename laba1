@@ -1,0 +1,117 @@
+# Задание 1
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            return
+        last_node = self.head
+        while last_node.next:
+            last_node = last_node.next
+        last_node.next = new_node
+
+    def prepend(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    def delete_with_value(self, data):
+        if not self.head:
+            return
+
+        if self.head.data == data:
+            self.head = self.head.next
+            return
+
+        current_node = self.head
+        while current_node.next:
+            if current_node.next.data == data:
+                current_node.next = current_node.next.next
+                return
+            current_node = current_node.next
+
+    def find(self, data):
+        current_node = self.head
+        while current_node:
+            if current_node.data == data:
+                return True
+            current_node = current_node.next
+        return False
+
+    def print_list(self):
+        current_node = self.head
+        while current_node:
+            print(current_node.data, end=" -> ")
+            current_node = current_node.next
+        print("None")
+
+# Задание 2
+import time
+import random
+
+N = 100000
+
+static_array = list(range(N))
+linked_list = LinkedList()
+for i in range(N):
+    linked_list.append(i)
+
+def time_operation(func, *args):
+    start_time = time.time()
+    func(*args)
+    end_time = time.time()
+    return end_time - start_time
+
+def insert_at_start_array():
+    static_array.insert(0, -1)
+
+def insert_at_start_linked_list():
+    linked_list.prepend(-1)
+
+def insert_at_end_array():
+    static_array.append(-1)
+
+def insert_at_end_linked_list():
+    linked_list.append(-1)
+
+def access_middle_array():
+    _ = static_array[N // 2]
+
+def access_middle_linked_list():
+    current_node = linked_list.head
+    for _ in range(N // 2):
+        current_node = current_node.next
+    _ = current_node.data
+
+def access_last_array():
+    _ = static_array[-1]
+
+def access_last_linked_list():
+    current_node = linked_list.head
+    while current_node.next:
+        current_node = current_node.next
+    _ = current_node.data
+
+print("Вставка в начало:")
+print("Массив:", time_operation(insert_at_start_array))
+print("Список:", time_operation(insert_at_start_linked_list))
+
+print("\nВставка в конец:")
+print("Массив:", time_operation(insert_at_end_array))
+print("Список:", time_operation(insert_at_end_linked_list))
+
+print("\nДоступ к среднему индексу:")
+print("Массив:", time_operation(access_middle_array))
+print("Список:", time_operation(access_middle_linked_list))
+
+print("\nДоступ к последнему элементу:")
+print("Массив:", time_operation(access_last_array))
+print("Список:", time_operation(access_last_linked_list))
